@@ -1,0 +1,23 @@
+{{template "header" .}}
+
+<!-- Grand bandeau de présentation -->
+<section class="banniere">
+    <p class="surtitre">Tablette Sheikah · Compendium</p>
+    <h1>Bienvenue dans le DataDex d'Hyrule</h1>
+    <p>Retrouve les créatures, monstres, matériaux, équipements et trésors de
+       <em>The Legend of Zelda : Breath of the Wild</em>.
+       Les fiches sont en anglais, comme dans l'API.</p>
+</section>
+
+<!-- Les 5 catégories, chacune avec un lien vers sa page -->
+<h2>Les catégories</h2>
+<div class="grille-categories">
+    {{range .Categories}}
+    <div class="carte-categorie">
+        <h3>{{.Nom}}</h3>
+        <p>{{.Description}}</p>
+    </div>
+    {{end}}
+</div>
+
+{{template "footer" .}}

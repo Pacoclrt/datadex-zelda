@@ -1,0 +1,29 @@
+{{template "header" .}}
+
+<h1>Collection</h1>
+
+<!-- Formulaire des options d'affichage (envoyé en GET vers /collection) -->
+<form class="barre-outils" method="GET" action="/collection">
+    {{template "choix-par-page" .Pagination.ParPage}}
+
+    <button type="submit">Appliquer</button>
+</form>
+
+<!-- Résumé : nombre de résultats et page actuelle -->
+<p class="resume">
+    {{.Pagination.Total}} entrée(s) · page {{.Pagination.PageActuelle}} sur {{.Pagination.NbPages}}
+</p>
+
+<!-- Les cartes de la page -->
+{{if .Entrees}}
+    <div class="grille">
+        {{range .Entrees}}
+            {{template "carte" .}}
+        {{end}}
+    </div>
+    {{template "pagination" .Pagination}}
+{{else}}
+    <p class="vide">Aucune entrée ne correspond.</p>
+{{end}}
+
+{{template "footer" .}}

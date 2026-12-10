@@ -1,0 +1,51 @@
+{{/* ============================================================
+     Petits morceaux de HTML réutilisés par plusieurs pages.
+     On les appelle avec {{template "nom" donnees}}
+     ============================================================ */}}
+
+{{/* ----- Une carte d'entrée (image + numéro + nom) ----- */}}
+{{define "carte"}}
+<a class="carte" href="/entree/{{.ID}}">
+    <img src="{{.Image}}" alt="{{.Nom}}" loading="lazy">
+    <p class="numero">N° {{.ID}}</p>
+    <p class="nom">{{.Nom}}</p>
+</a>
+{{end}}
+
+{{/* ----- Les boutons de pagination ----- */}}
+{{/* Ici, "." et "$" valent la Pagination envoyée par la page */}}
+{{define "pagination"}}
+<nav class="pagination">
+    {{if .APrecedente}}
+        <a href="{{.LienBase}}page={{.PagePrecedente}}">« Précédent</a>
+    {{else}}
+        <span class="desactive">« Précédent</span>
+    {{end}}
+
+    {{range .Pages}}
+        {{if eq . $.PageActuelle}}
+            <span class="courante">{{.}}</span>
+        {{else}}
+            <a href="{{$.LienBase}}page={{.}}">{{.}}</a>
+        {{end}}
+    {{end}}
+
+    {{if .ASuivante}}
+        <a href="{{.LienBase}}page={{.PageSuivante}}">Suivant »</a>
+    {{else}}
+        <span class="desactive">Suivant »</span>
+    {{end}}
+</nav>
+{{end}}
+
+{{/* ----- Liste déroulante "éléments par page" ----- */}}
+{{/* "." vaut le nombre actuel d'éléments par page */}}
+{{define "choix-par-page"}}
+<label>Par page
+    <select name="parPage">
+        <option value="10" {{if eq . 10}}selected{{end}}>10</option>
+        <option value="20" {{if eq . 20}}selected{{end}}>20</option>
+        <option value="30" {{if eq . 30}}selected{{end}}>30</option>
+    </select>
+</label>
+{{end}}

@@ -66,6 +66,9 @@ type DonneesPage struct {
 	// Favoris
 	EstFavori bool
 
+	// Pagination
+	Pagination Pagination
+
 	// Erreurs
 	CodeErreur    int
 	MessageErreur string

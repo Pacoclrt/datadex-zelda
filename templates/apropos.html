@@ -1,0 +1,73 @@
+{{template "header" .}}
+
+<h1>À propos du projet</h1>
+
+<!-- Présentation rapide -->
+<section>
+    <p><strong>DataDex Hyrule</strong> est un projet étudiant (Ynov, projet « DataDex : fetch &amp; show »).
+       C'est un site écrit en <strong>Go, HTML et CSS</strong>, sans JavaScript, qui affiche les fiches du
+       compendium de <em>Breath of the Wild</em> grâce à l'API publique
+       <a href="https://gadhagod.github.io/Hyrule-Compendium-API" target="_blank">Hyrule Compendium</a>.</p>
+
+    <h2>Endpoints utilisés</h2>
+    <ul>
+        <li><code>GET /compendium/all</code> : toutes les entrées (collection, recherche, filtres, favoris).</li>
+        <li><code>GET /compendium/category/{catégorie}</code> : les entrées d'une catégorie.</li>
+        <li><code>GET /compendium/entry/{id}</code> : le détail d'une entrée.</li>
+    </ul>
+
+    <h2>Fonctionnalités</h2>
+    <ul>
+        <li>Recherche sur le <strong>nom</strong> et la <strong>description</strong>.</li>
+        <li>Filtres cumulables : <strong>catégorie</strong>, <strong>lieu</strong>, <strong>objets lâchés</strong>.</li>
+        <li>Pagination avec 10, 20 ou 30 éléments par page.</li>
+        <li>Favoris enregistrés dans <code>favoris.json</code> sur le serveur.</li>
+    </ul>
+    <p>Tout le traitement (recherche, filtres, pagination, favoris) est fait à la main en Go,
+       sans utiliser les options de l'API.</p>
+</section>
+
+<!-- FAQ : retour d'expérience (les <details> s'ouvrent au clic, sans JavaScript) -->
+<h2>Retour d'expérience (FAQ)</h2>
+<div class="faq">
+
+    <details open>
+        <summary>Quelle a été ta principale difficulté et comment l'as-tu surmontée ?</summary>
+        <p>L'adresse de l'API indiquée dans beaucoup de tutoriels
+           (<code>botw-compendium.herokuapp.com</code>) ne fonctionne plus : elle renvoie une page HTML
+           « No such app » au lieu du JSON. J'ai lu le README du dépôt GitHub de l'API et trouvé la nouvelle
+           adresse <code>api.hyrule-compendium.com/v3</code>. Ça m'a aussi montré pourquoi il faut vérifier le
+           code HTTP de chaque réponse : dans <code>api.go</code>, la fonction <code>telecharger</code> renvoie
+           une erreur dès que le code n'est pas 200, et le site affiche une page 503 propre au lieu de planter.</p>
+    </details>
+
+    <details>
+        <summary>De quelle fonctionnalité es-tu le plus fier et comment l'as-tu implémentée ?</summary>
+        <p>Les filtres cumulables. La fonction <code>filtrer</code> (dans <code>filtres.go</code>) parcourt
+           chaque entrée et utilise <code>continue</code> dès qu'un filtre n'est pas respecté : une entrée n'est
+           gardée que si elle passe les trois tests. Les filtres sont recopiés dans les liens de pagination
+           (avec <code>url.Values</code>), donc on peut changer de page sans les perdre.
+           Exemple : <a href="/collection?categorie=monsters&amp;lieu=Hyrule+Field&amp;butin=oui">monstres de Hyrule Field qui lâchent des objets</a>.</p>
+    </details>
+
+    <details>
+        <summary>Qu'as-tu appris sur les API et sur Go, et quelles ressources t'ont aidé ?</summary>
+        <p>Côté API : une réponse REST est « emballée » dans un objet (<code>{"data": ...}</code>), il faut
+           donc une structure Go qui a la même forme, et un 404 de l'API ne veut pas dire la même chose
+           qu'une API éteinte. Côté Go : <code>net/http</code> avec les routes du type
+           <code>GET /entree/{id}</code>, <code>encoding/json</code> et les balises <code>`json:"..."`</code>,
+           et les templates <code>html/template</code> avec <code>define</code> / <code>template</code> pour
+           le header et le footer. Ressources : la documentation officielle sur pkg.go.dev,
+           le « Tour of Go », la documentation de l'API et Postman pour tester les endpoints.</p>
+    </details>
+
+    <details>
+        <summary>Que ferais-tu différemment si c'était à refaire ?</summary>
+        <p>Aujourd'hui, chaque page rappelle l'API (environ 390 entrées à chaque fois). Je garderais les
+           données en mémoire quelques minutes (un « cache ») pour rendre le site plus rapide et moins
+           dépendant de l'API. J'écrirais aussi des tests automatiques (<code>go test</code>) pour les
+           fonctions <code>rechercher</code>, <code>filtrer</code> et <code>paginer</code>.</p>
+    </details>
+</div>
+
+{{template "footer" .}}

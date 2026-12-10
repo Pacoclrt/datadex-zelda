@@ -16,7 +16,14 @@
     <nav class="menu">
         <a href="/" class="{{if eq .PageActive "accueil"}}actif{{end}}">Accueil</a>
         <a href="/collection" class="{{if eq .PageActive "collection"}}actif{{end}}">Collection</a>
+        <a href="/recherche" class="{{if eq .PageActive "recherche"}}actif{{end}}">Recherche</a>
     </nav>
+
+    <!-- Barre de recherche présente sur toutes les pages -->
+    <form class="form-recherche" method="GET" action="/recherche">
+        <input type="text" name="q" value="{{.Recherche}}" placeholder="Chercher une fiche...">
+        <button type="submit">OK</button>
+    </form>
 </header>
 <main class="contenu">
 {{end}}

@@ -1,0 +1,21 @@
+{{/* ===== EN-TÊTE commun à toutes les pages ===== */}}
+{{define "header"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Titre}} — DataDex Hyrule</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="entete">
+    <a href="/" class="logo">◈ DataDex <span>Hyrule</span></a>
+
+    <!-- Menu de navigation : la classe "actif" surligne la page en cours -->
+    <nav class="menu">
+        <a href="/" class="{{if eq .PageActive "accueil"}}actif{{end}}">Accueil</a>
+    </nav>
+</header>
+<main class="contenu">
+{{end}}

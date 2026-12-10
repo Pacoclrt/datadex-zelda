@@ -1,0 +1,11 @@
+{{template "header" .}}
+
+<!-- Page d'erreur commune : 400, 404, 503... -->
+<section class="erreur">
+    <p class="code-erreur">{{.CodeErreur}}</p>
+    <h1>Oups, la tablette Sheikah a un souci</h1>
+    <p>{{.MessageErreur}}</p>
+    <a class="bouton" href="/">Retour à l'accueil</a>
+</section>
+
+{{template "footer" .}}

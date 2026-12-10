@@ -1,0 +1,427 @@
+/* ============================================================
+   DataDex Hyrule — style "Tablette Sheikah"
+   Fond bleu nuit, accents cyan lumineux, touches orangées.
+   ============================================================ */
+
+/* ----- Couleurs réutilisées partout (variables CSS) ----- */
+:root {
+    --fond: #0a141f;
+    --fond-carte: #122233;
+    --bordure: #24435c;
+    --texte: #dfeaf2;
+    --texte-doux: #8ea6b8;
+    --cyan: #4fd8ef;
+    --orange: #f3a64b;
+    --rouge: #ef6b6b;
+}
+
+/* ----- Base ----- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--cyan);
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+h2 {
+    color: var(--cyan);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+/* ----- En-tête et menu ----- */
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--bordure);
+    background: #0d1a28;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--texte);
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.menu a {
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: var(--texte-doux);
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a.actif {
+    color: var(--cyan);
+    background: rgba(79, 216, 239, 0.1);
+}
+
+/* Barre de recherche dans l'en-tête */
+.form-recherche {
+    display: flex;
+    gap: 6px;
+}
+
+/* ----- Champs de formulaire et boutons ----- */
+input,
+select {
+    padding: 8px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 4px;
+    background: var(--fond);
+    color: var(--texte);
+    font-size: 0.95rem;
+}
+
+.bouton,
+button {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--cyan);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--cyan);
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bouton:hover,
+button:hover {
+    background: var(--cyan);
+    color: var(--fond);
+}
+
+.bouton-danger {
+    border-color: var(--rouge);
+    color: var(--rouge);
+}
+
+.bouton-danger:hover {
+    background: var(--rouge);
+    color: var(--fond);
+}
+
+.bouton-favori {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.bouton-favori:hover {
+    background: var(--orange);
+    color: var(--fond);
+}
+
+/* ----- Contenu principal ----- */
+.contenu {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 32px;
+    min-height: 70vh;
+}
+
+/* Bandeau d'accueil */
+.banniere {
+    padding: 48px 32px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #10263a, #0a141f);
+    text-align: center;
+}
+
+.banniere h1 {
+    font-size: 2.4rem;
+    margin: 8px 0 16px;
+}
+
+.surtitre {
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+}
+
+/* ----- Grilles de cartes ----- */
+.grille-categories,
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.carte-categorie,
+.carte {
+    display: block;
+    padding: 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--fond-carte);
+    color: var(--texte);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.carte-categorie:hover,
+.carte:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.carte-categorie h3 {
+    color: var(--cyan);
+    margin-top: 0;
+}
+
+.carte img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #0d1a28;
+}
+
+.carte .numero {
+    margin: 8px 0 0;
+}
+
+.carte .nom {
+    margin: 2px 0;
+    font-size: 1.05rem;
+}
+
+.numero {
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+}
+
+/* Les noms de l'API sont en minuscules : on met une majuscule à chaque mot */
+.nom {
+    text-transform: capitalize;
+}
+
+/* ----- Barre de filtres et outils ----- */
+.barre-outils {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--fond-carte);
+}
+
+.barre-outils label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+    color: var(--texte-doux);
+}
+
+.resume {
+    color: var(--texte-doux);
+}
+
+/* ----- Pagination ----- */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 32px;
+}
+
+.pagination a,
+.pagination span {
+    min-width: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.pagination .courante {
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--fond);
+    font-weight: 700;
+}
+
+.pagination .desactive {
+    color: var(--bordure);
+}
+
+/* ----- Page détail ----- */
+.fiche {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.fiche-image img {
+    width: 100%;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--fond-carte);
+}
+
+.fiche-infos h1 {
+    margin: 0 0 12px;
+    font-size: 2.2rem;
+}
+
+.fiche-infos h3 {
+    color: var(--cyan);
+    margin-bottom: 8px;
+}
+
+.description {
+    font-size: 1.05rem;
+}
+
+.etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+}
+
+.etiquettes li {
+    padding: 4px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+}
+
+.vide {
+    color: var(--texte-doux);
+    font-style: italic;
+}
+
+/* ----- Favoris ----- */
+.liste-favoris {
+    padding: 0;
+    list-style: none;
+}
+
+.liste-favoris li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--fond-carte);
+}
+
+.liste-favoris img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+.liste-favoris .infos {
+    flex: 1;
+}
+
+.liste-favoris form {
+    margin: 0;
+}
+
+/* ----- Page d'erreur ----- */
+.erreur {
+    padding: 64px 16px;
+    text-align: center;
+}
+
+.code-erreur {
+    margin: 0;
+    color: var(--orange);
+    font-size: 5rem;
+    font-weight: 700;
+}
+
+/* ----- Page à-propos (FAQ) ----- */
+.faq details {
+    margin-bottom: 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    background: var(--fond-carte);
+}
+
+.faq summary {
+    color: var(--cyan);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+code {
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: #0d1a28;
+    color: var(--orange);
+}
+
+/* ----- Pied de page ----- */
+.pied {
+    padding: 24px 32px;
+    border-top: 1px solid var(--bordure);
+    color: var(--texte-doux);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.pied p {
+    margin: 4px 0;
+}
+
+/* ----- Petits écrans (téléphone) ----- */
+@media (max-width: 700px) {
+    .fiche {
+        grid-template-columns: 1fr;
+    }
+
+    .contenu {
+        padding: 16px;
+    }
+
+    .banniere h1 {
+        font-size: 1.7rem;
+    }
+}

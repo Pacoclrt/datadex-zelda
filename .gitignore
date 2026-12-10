@@ -1,0 +1,12 @@
+# Exécutables Go
+datadex-zelda
+*.exe
+
+# Fichiers du système
+.DS_Store
+
+# Liste des favoris (créée automatiquement au lancement)
+favoris.json
+
+# Secrets éventuels
+.env

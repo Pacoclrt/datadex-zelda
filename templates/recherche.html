@@ -1,0 +1,35 @@
+{{template "header" .}}
+
+<h1>Recherche</h1>
+
+<!-- Grand formulaire de recherche (en plus de celui de l'en-tête) -->
+<form class="barre-outils" method="GET" action="/recherche">
+    <label>Nom ou description (en anglais)
+        <input type="text" name="q" value="{{.Recherche}}" placeholder="ex : lynel, apple, sword...">
+    </label>
+    {{if .Recherche}}{{template "choix-par-page" .Pagination.ParPage}}{{end}}
+    <button type="submit">Rechercher</button>
+</form>
+
+{{if not .Recherche}}
+    <!-- Personne n'a encore rien cherché -->
+    <p class="vide">Tape un mot pour chercher dans le nom et la description des fiches.</p>
+
+{{else if .Entrees}}
+    <!-- Des résultats ont été trouvés -->
+    <p class="resume">
+        {{.Pagination.Total}} résultat(s) pour « {{.Recherche}} » · page {{.Pagination.PageActuelle}} sur {{.Pagination.NbPages}}
+    </p>
+    <div class="grille">
+        {{range .Entrees}}
+            {{template "carte" .}}
+        {{end}}
+    </div>
+    {{template "pagination" .Pagination}}
+
+{{else}}
+    <!-- Aucun résultat -->
+    <p class="vide">Aucun résultat pour « {{.Recherche}} ». Essaie un autre mot (en anglais).</p>
+{{end}}
+
+{{template "footer" .}}

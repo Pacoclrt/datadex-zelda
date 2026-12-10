@@ -38,6 +38,7 @@ func main() {
 	http.HandleFunc("GET /{$}", pageAccueil)
 	http.HandleFunc("GET /collection", pageCollection)
 	http.HandleFunc("GET /entree/{id}", pageDetail)
+	http.HandleFunc("GET /recherche", pageRecherche)
 
 	// Toutes les autres adresses => page 404
 	http.HandleFunc("/", pageIntrouvable)

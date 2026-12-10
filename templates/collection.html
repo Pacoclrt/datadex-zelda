@@ -2,11 +2,43 @@
 
 <h1>Collection</h1>
 
-<!-- Formulaire des options d'affichage (envoyé en GET vers /collection) -->
+<!-- Formulaire des filtres (envoyé en GET vers /collection).
+     Les 3 filtres sont cumulables. "selected" garde le choix affiché. -->
 <form class="barre-outils" method="GET" action="/collection">
+
+    <!-- Filtre 1 : catégorie -->
+    <label>Catégorie
+        <select name="categorie">
+            <option value="">Toutes</option>
+            {{range .Categories}}
+                <option value="{{.Code}}" {{if eq .Code $.FiltreCategorie}}selected{{end}}>{{.Nom}}</option>
+            {{end}}
+        </select>
+    </label>
+
+    <!-- Filtre 2 : lieu -->
+    <label>Lieu
+        <select name="lieu">
+            <option value="">Tous</option>
+            {{range .Lieux}}
+                <option value="{{.}}" {{if eq . $.FiltreLieu}}selected{{end}}>{{.}}</option>
+            {{end}}
+        </select>
+    </label>
+
+    <!-- Filtre 3 : objets lâchés -->
+    <label>Objets lâchés
+        <select name="butin">
+            <option value="">Peu importe</option>
+            <option value="oui" {{if eq .FiltreButin "oui"}}selected{{end}}>Oui</option>
+            <option value="non" {{if eq .FiltreButin "non"}}selected{{end}}>Non</option>
+        </select>
+    </label>
+
     {{template "choix-par-page" .Pagination.ParPage}}
 
-    <button type="submit">Appliquer</button>
+    <button type="submit">Filtrer</button>
+    <a class="bouton" href="/collection">Réinitialiser</a>
 </form>
 
 <!-- Résumé : nombre de résultats et page actuelle -->

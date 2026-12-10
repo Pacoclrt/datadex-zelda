@@ -12,6 +12,20 @@
     <div class="fiche-infos">
         <p class="numero">N° {{.ID}} · {{$.NomCategorie}}{{if .DLC}} · DLC{{end}}</p>
         <h1 class="nom">{{.Nom}}</h1>
+
+        <!-- Bouton favori : "Ajouter" ou "Retirer" selon la situation -->
+        {{if $.EstFavori}}
+            <form method="POST" action="/favoris/supprimer">
+                <input type="hidden" name="id" value="{{.ID}}">
+                <input type="hidden" name="retour" value="fiche">
+                <button type="submit" class="bouton-danger">★ Retirer des favoris</button>
+            </form>
+        {{else}}
+            <form method="POST" action="/favoris/ajouter">
+                <input type="hidden" name="id" value="{{.ID}}">
+                <button type="submit" class="bouton-favori">☆ Ajouter aux favoris</button>
+            </form>
+        {{end}}
         <p class="description">{{.Description}}</p>
 
         <!-- Lieux où on trouve l'entrée -->

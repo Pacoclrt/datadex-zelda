@@ -39,6 +39,9 @@ func main() {
 	http.HandleFunc("GET /collection", pageCollection)
 	http.HandleFunc("GET /entree/{id}", pageDetail)
 	http.HandleFunc("GET /recherche", pageRecherche)
+	http.HandleFunc("GET /favoris", pageFavoris)
+	http.HandleFunc("POST /favoris/ajouter", ajouterFavori)
+	http.HandleFunc("POST /favoris/supprimer", supprimerFavori)
 
 	// Toutes les autres adresses => page 404
 	http.HandleFunc("/", pageIntrouvable)

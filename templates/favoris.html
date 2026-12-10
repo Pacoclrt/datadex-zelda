@@ -1,0 +1,29 @@
+{{template "header" .}}
+
+<h1>Mes favoris</h1>
+<p class="resume">La liste est enregistrée sur le serveur dans <code>favoris.json</code> et partagée par tous les visiteurs.</p>
+
+{{if .Entrees}}
+    <ul class="liste-favoris">
+        {{range .Entrees}}
+        <li>
+            <img src="{{.Image}}" alt="{{.Nom}}">
+            <div class="infos">
+                <p class="numero">N° {{.ID}}</p>
+                <a class="nom" href="/entree/{{.ID}}">{{.Nom}}</a>
+            </div>
+
+            <!-- Bouton supprimer : un petit formulaire POST, sans JavaScript -->
+            <form method="POST" action="/favoris/supprimer">
+                <input type="hidden" name="id" value="{{.ID}}">
+                <button type="submit" class="bouton-danger">Retirer</button>
+            </form>
+        </li>
+        {{end}}
+    </ul>
+{{else}}
+    <p class="vide">Aucun favori pour l'instant. Ouvre une fiche et clique sur « Ajouter aux favoris ».</p>
+    <a class="bouton" href="/collection">Voir la collection</a>
+{{end}}
+
+{{template "footer" .}}

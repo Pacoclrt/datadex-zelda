@@ -168,6 +168,7 @@ func pageDetail(w http.ResponseWriter, r *http.Request) {
 		PageActive:   "collection",
 		Entree:       entree,
 		NomCategorie: nomCategorie(entree.Categorie),
+		EstFavori:    estFavori(entree.ID),
 	}
 	afficher(w, "detail.html", donnees)
 }

@@ -36,6 +36,7 @@ func main() {
 	//    {id} est une partie variable de l'adresse.
 	// ------------------------------------------------------------
 	http.HandleFunc("GET /{$}", pageAccueil)
+	http.HandleFunc("GET /collection", pageCollection)
 	http.HandleFunc("GET /entree/{id}", pageDetail)
 
 	// Toutes les autres adresses => page 404

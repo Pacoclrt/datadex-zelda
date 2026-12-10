@@ -174,6 +174,61 @@ func pageDetail(w http.ResponseWriter, r *http.Request) {
 }
 
 // ============================================================
+// PAGE D'UNE CATÉGORIE  —  GET /categorie/{nom}
+// Utilise l'endpoint /category/{nom} de l'API.
+// ============================================================
+func pageCategorie(w http.ResponseWriter, r *http.Request) {
+	// 1. On lit le nom de la catégorie dans l'adresse (ex : "monsters")
+	code := r.PathValue("nom")
+
+	// 2. On vérifie que c'est une des 5 catégories connues
+	trouvee := false
+	for _, c := range categories {
+		if c.Code == code {
+			trouvee = true
+		}
+	}
+	if !trouvee {
+		afficherErreur(w, http.StatusNotFound, "La catégorie \""+code+"\" n'existe pas.")
+		return
+	}
+
+	// 3. On demande les entrées de cette catégorie à l'API
+	entrees, err := recupererCategorie(code)
+	if err != nil {
+		gererErreurAPI(w, err)
+		return
+	}
+
+	// 4. Pagination (on garde parPage dans les liens)
+	page := lirePage(r)
+	parPage := lireParPage(r)
+	lienBase := "/categorie/" + code + "?parPage=" + strconv.Itoa(parPage) + "&"
+	entreesDeLaPage, pagination := paginer(entrees, page, parPage, lienBase)
+
+	// 5. On affiche
+	donnees := DonneesPage{
+		Titre:        nomCategorie(code),
+		PageActive:   "collection",
+		NomCategorie: nomCategorie(code),
+		Entrees:      entreesDeLaPage,
+		Pagination:   pagination,
+	}
+	afficher(w, "categorie.html", donnees)
+}
+
+// ============================================================
+// PAGE À-PROPOS  —  GET /a-propos
+// ============================================================
+func pageAPropos(w http.ResponseWriter, r *http.Request) {
+	donnees := DonneesPage{
+		Titre:      "À propos",
+		PageActive: "apropos",
+	}
+	afficher(w, "apropos.html", donnees)
+}
+
+// ============================================================
 // PAGE 404  —  toutes les adresses qui n'existent pas
 // ============================================================
 func pageIntrouvable(w http.ResponseWriter, r *http.Request) {

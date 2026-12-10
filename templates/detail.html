@@ -1,0 +1,55 @@
+{{template "header" .}}
+
+{{/* On se place "dans" l'entrée : ici . veut dire .Entree */}}
+{{with .Entree}}
+<article class="fiche">
+    <!-- Colonne de gauche : image -->
+    <div class="fiche-image">
+        <img src="{{.Image}}" alt="{{.Nom}}">
+    </div>
+
+    <!-- Colonne de droite : informations -->
+    <div class="fiche-infos">
+        <p class="numero">N° {{.ID}} · {{$.NomCategorie}}{{if .DLC}} · DLC{{end}}</p>
+        <h1 class="nom">{{.Nom}}</h1>
+        <p class="description">{{.Description}}</p>
+
+        <!-- Lieux où on trouve l'entrée -->
+        <h3>Lieux</h3>
+        {{if .Lieux}}
+            <ul class="etiquettes">
+                {{range .Lieux}}<li>{{.}}</li>{{end}}
+            </ul>
+        {{else}}
+            <p class="vide">Aucun lieu connu.</p>
+        {{end}}
+
+        <!-- Objets lâchés (seulement s'il y en a) -->
+        {{if .Butins}}
+            <h3>Objets lâchés</h3>
+            <ul class="etiquettes">
+                {{range .Butins}}<li>{{.}}</li>{{end}}
+            </ul>
+        {{end}}
+
+        <!-- Statistiques d'équipement -->
+        {{if eq .Categorie "equipment"}}
+            <h3>Statistiques</h3>
+            <p>Attaque : <strong>{{.Proprietes.Attaque}}</strong> · Défense : <strong>{{.Proprietes.Defense}}</strong></p>
+        {{end}}
+
+        <!-- Infos de cuisine pour les matériaux -->
+        {{if eq .Categorie "materials"}}
+            <h3>Cuisine</h3>
+            <p>Cœurs rendus : <strong>{{.CoeursRendus}}</strong></p>
+            {{if .EffetCuisine}}<p>Effet : <strong>{{.EffetCuisine}}</strong></p>{{end}}
+        {{end}}
+
+        {{if eq .Categorie "creatures"}}
+            <p>Comestible : <strong>{{if .Comestible}}oui{{else}}non{{end}}</strong></p>
+        {{end}}
+    </div>
+</article>
+{{end}}
+
+{{template "footer" .}}

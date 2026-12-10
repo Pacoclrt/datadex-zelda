@@ -6,7 +6,7 @@
 {{/* ----- Une carte d'entrée (image + numéro + nom) ----- */}}
 {{define "carte"}}
 <a class="carte" href="/entree/{{.ID}}">
-    <img src="{{.Image}}" alt="{{.Nom}}" loading="lazy">
+    <img src="{{.Image}}" alt="{{.Nom}}">
     <p class="numero">N° {{.ID}}</p>
     <p class="nom">{{.Nom}}</p>
 </a>

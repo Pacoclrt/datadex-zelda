@@ -9,14 +9,16 @@
        Les fiches sont en anglais, comme dans l'API.</p>
 </section>
 
+<p class="centre"><a class="bouton" href="/collection">Explorer toute la collection</a></p>
+
 <!-- Les 5 catégories, chacune avec un lien vers sa page -->
 <h2>Les catégories</h2>
 <div class="grille-categories">
     {{range .Categories}}
-    <div class="carte-categorie">
+    <a class="carte-categorie" href="/categorie/{{.Code}}">
         <h3>{{.Nom}}</h3>
         <p>{{.Description}}</p>
-    </div>
+    </a>
     {{end}}
 </div>
 
